@@ -1,0 +1,44 @@
+{
+  "version": "1.0",
+  "project": {
+    "name": "myPoint Backend",
+    "type": "django",
+    "description": "Backend Django REST Framework para sistema SaaS de inventario/POS"
+  },
+  "skills": {
+    "enabled": true,
+    "paths": [
+      "./.claude/skills",
+      "../.skills/security",
+      "../.skills/testing",
+      "../.skills/best-practices"
+    ]
+  },
+  "context": {
+    "includeFiles": [
+      "README.md",
+      "requirements.txt"
+    ],
+    "excludePatterns": [
+      "**/__pycache__/**",
+      "**/migrations/**",
+      "**/.env",
+      "**/venv/**",
+      "**/node_modules/**"
+    ]
+  },
+  "testing": {
+    "framework": "pytest",
+    "command": "pytest tests/",
+    "coverage": {
+      "enabled": true,
+      "minCoverage": 80
+    },
+    "runBeforeCommit": true
+  },
+  "linting": {
+    "enabled": true,
+    "tools": ["black", "isort", "pylint"],
+    "fixOnSave": true
+  }
+}

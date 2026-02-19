@@ -1,0 +1,48 @@
+{
+  "version": "1.0",
+  "agents": [
+    {
+      "name": "orchestrator",
+      "role": "coordinator",
+      "description": "Coordina tareas entre agentes",
+      "skills": ["task-decomposition", "agent-selection"],
+      "triggers": ["create feature", "implement", "build"]
+    },
+    {
+      "name": "backend-agent",
+      "role": "backend-developer",
+      "description": "Especialista en Django",
+      "skillsPaths": [".skills/security/", ".skills/testing/", "backend/.claude/skills/"],
+      "capabilities": ["create-models", "create-serializers", "create-viewsets", "write-tests"],
+      "constraints": { "alwaysRunTests": true, "requireCoverage": 80, "followTDD": true },
+      "triggers": ["backend", "api", "database", "django", "model"]
+    },
+    {
+      "name": "frontend-agent",
+      "role": "frontend-developer",
+      "description": "Especialista en React",
+      "skillsPaths": [".skills/best-practices/", "frontend/.cursorrules"],
+      "capabilities": ["create-components", "create-hooks", "write-tests"],
+      "constraints": { "strictTypeScript": true, "testCoverage": 70 },
+      "triggers": ["frontend", "react", "component", "ui", "page"]
+    },
+    {
+      "name": "security-agent",
+      "role": "security-reviewer",
+      "description": "Revisor de seguridad",
+      "skillsPaths": [".skills/security/"],
+      "capabilities": ["owasp-check", "sql-injection-check", "auth-review"],
+      "mustApprove": true,
+      "triggers": ["security", "review", "audit"]
+    },
+    {
+      "name": "test-agent",
+      "role": "qa-tester",
+      "description": "Especialista en testing",
+      "skillsPaths": [".skills/testing/"],
+      "capabilities": ["write-unit-tests", "write-integration-tests", "check-coverage"],
+      "requirements": { "minCoverage": 80 },
+      "triggers": ["test", "testing", "coverage"]
+    }
+  ]
+}

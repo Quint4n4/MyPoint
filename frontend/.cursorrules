@@ -1,0 +1,49 @@
+# Cursor AI Rules - Frontend myPoint
+
+## Stack
+- React 18 + TypeScript 5
+- Vite 5 (build tool)
+- TanStack Query (API calls)
+- Zustand (state management)
+- TailwindCSS (styling)
+- React Router v6 (routing)
+- React Hook Form + Zod (forms)
+- Vitest + Testing Library (tests)
+
+## Reglas estrictas
+1. SIEMPRE TypeScript estricto (no usar `any`)
+2. SIEMPRE componentes funcionales con hooks
+3. SIEMPRE interfaces para props
+4. SIEMPRE tests para componentes nuevos
+5. SIEMPRE TailwindCSS (no CSS-in-JS)
+
+## Skills
+Consultar cuando sea relevante:
+- `../.skills/testing/SKILL.md` - Para escribir tests
+- `../.skills/best-practices/SKILL.md` - Convenciones
+- `../.skills/security/SKILL.md` - Validación de inputs
+
+## Naming
+- Componentes: PascalCase (ProductCard.tsx)
+- Hooks: use* camelCase (useProducts.ts)
+- Utils: camelCase (formatCurrency.ts)
+- Types: PascalCase (Product.ts)
+
+## Estructura
+```
+src/
+├── components/   # Reutilizables (ui/, features/)
+├── pages/
+├── hooks/
+├── stores/
+├── services/
+├── types/
+├── utils/
+└── __tests__/
+```
+
+## Checklist antes de commit
+- [ ] npm run type-check
+- [ ] npm run lint
+- [ ] npm run test
+- [ ] npm run build
